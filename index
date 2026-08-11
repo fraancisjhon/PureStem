@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PureStem — All-Natural Kamias Vinegar</title>
+    <style>
+        /* --- CSS RESET & THEME VARIABLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* Default Light Mode */
+        :root {
+            --primary-color: #2e7d32;
+            --primary-hover: #1b5e20;
+            --accent-color: #81c784;
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-table-header: #f1f5f9;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --border-color: #e2e8f0;
+            --header-bg: #ffffff;
+            --badge-bg: #e8f5e9;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Dark Mode Overrides */
+        [data-theme="dark"] {
+            --primary-color: #4caf50;
+            --primary-hover: #66bb6a;
+            --accent-color: #81c784;
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --bg-table-header: #334155;
+            --text-dark: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --header-bg: #1e293b;
+            --badge-bg: #1b4d24;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            color: var(--text-dark);
+            background-color: var(--bg-main);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- NAVIGATION & TOGGLE BUTTON --- */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: var(--header-bg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .theme-toggle {
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            color: var(--text-dark);
+            padding: 0.5rem 0.9rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--primary-color);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+            color: #ffffff;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1.2rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: #ffffff;
+            color: #1b5e20;
+            padding: 0.8rem 2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .cta-btn:hover {
+            background-color: #f1f5f9;
+            transform: translateY(-2px);
+        }
+
+        /* --- HIGHLIGHTS / STATS --- */
+        .highlights {
+            max-width: 1200px;
+            margin: -3rem auto 4rem;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            border-bottom: 4px solid var(--primary-color);
+        }
+
+        .stat-card h3 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            color: var(--text-muted);
+        }
+
+        /* --- GENERAL SECTIONS --- */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 2.5rem;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- PRODUCT CARDS & TABLE --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            padding: 1.8rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .feature-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+        }
+
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            background: var(--bg-card);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .specs-table th, .specs-table td {
+            padding: 1rem 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .specs-table th {
+            background-color: var(--bg-table-header);
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .specs-table td {
+            color: var(--text-muted);
+        }
+
+        /* --- FUNDING CARDS --- */
+        .funding-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .funding-card {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            box-shadow: var(--shadow);
+            border-top: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .funding-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .funding-card span {
+            display: inline-block;
+            background: var(--badge-bg);
+            color: var(--primary-color);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .funding-card p {
+            color: var(--text-muted);
+        }
+
+        /* --- ABOUT & TEAM --- */
+        .about-text {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-card {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .team-card h3 {
+            margin-bottom: 0.3rem;
+            color: var(--text-dark);
+        }
+
+        .team-card p {
+            color: var(--primary-color);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .team-card small {
+            color: var(--text-muted);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--bg-card);
+            color: var(--text-muted);
+            text-align: center;
+            padding: 2.5rem 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-right {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .highlights {
+                margin-top: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <nav>
+            <div class="logo">PURESTEM</div>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#product">Product Info</a></li>
+                    <li><a href="#funding">Sponsors</a></li>
+                    <li><a href="#about">About Us</a></li>
+                </ul>
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle Theme">
+                    <span id="themeIcon">🌙</span>
+                    <span id="themeText">Dark Mode</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- SECTION 1: HOMEPAGE / HERO -->
+    <section id="home" style="padding: 0; max-width: 100%;">
+        <div class="hero">
+            <div class="hero-container">
+                <h1>PureStem Kamias Vinegar</h1>
+                <p>Nourishing homes with 100% natural, sustainably sourced Kamias vinegar. Locally harvested and naturally fermented for authentic taste, healthy living, and zero artificial additives.</p>
+                <a href="#product" class="cta-btn">Discover Our Vinegar</a>
+            </div>
+        </div>
+
+        <div class="highlights">
+            <div class="stat-card">
+                <h3>100% Natural</h3>
+                <p>Free from synthetic preservatives, food coloring, and artificial chemicals</p>
+            </div>
+            <div class="stat-card">
+                <h3>Local Sourcing</h3>
+                <p>Directly supporting local agricultural producers and zero-waste farming</p>
+            </div>
+            <div class="stat-card">
+                <h3>Naturally Fermented</h3>
+                <p>Aged traditional brewing process rich in natural organic acids</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: PRODUCT INFORMATION -->
+    <section id="product">
+        <h2 class="section-title">Product Information</h2>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">
+            Discover <strong>PureStem Artisanal Vinegar</strong> — a healthy, eco-friendly alternative crafted from fresh Kamias fruit (Averrhoa bilimbi).
+        </p>
+
+        <div class="product-grid">
+            <div class="feature-card">
+                <h3>Functionality</h3>
+                <p>Functions as an all-natural culinary acidulant for cooking, marinating, dipping sauces, and food preservation, providing a clean citrus-like acidity.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Benefits</h3>
+                <p>Rich in Vitamin C and antioxidants. Promotes gut wellness through natural fermentation while preventing post-harvest waste of surplus local Kamias.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Usability</h3>
+                <p>Packaged in ergonomic, eco-friendly glass bottles with an easy-pour cap designed for both everyday household cooking and commercial kitchens.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Operability</h3>
+                <p>Shelf-stable natural product with a long shelf life. Requires no refrigeration after opening; store in a cool, dry place away from direct sunlight.</p>
+            </div>
+        </div>
+
+        <table class="specs-table">
+            <thead>
+                <tr>
+                    <th>Dimension</th>
+                    <th>Specification Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Ingredients</strong></td>
+                    <td>100% Fresh Kamias Fruit Extract, Pure Water, Natural Cane Starter</td>
+                </tr>
+                <tr>
+                    <td><strong>Acidity Level</strong></td>
+                    <td>4.5% - 5.0% Natural Acidity (Standard Culinary Grade)</td>
+                </tr>
+                <tr>
+                    <td><strong>Packaging & Shelf Life</strong></td>
+                    <td>375ml Recyclable Glass Bottles; 24-Month Ambient Shelf Life</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- SECTION 3: FUNDING & SPONSORS -->
+    <section id="funding">
+        <h2 class="section-title">Funding & Sponsors</h2>
+        <div class="funding-grid">
+            <div class="funding-card">
+                <h3>Agri-Business Innovation Grant</h3>
+                <span>Startup Support — ₱250,000</span>
+                <p>Grant funding supporting sustainable processing equipment, hygienic bottling machinery, and quality control lab setup.</p>
+            </div>
+            <div class="funding-card">
+                <h3>Local Sustainable Development Network</h3>
+                <span>Green Grant</span>
+                <p>Community partner facilitating zero-waste fruit collection systems with local Kamias growers across rural farming communities.</p>
+            </div>
+            <div class="funding-card">
+                <h3>University Innovation Incubator</h3>
+                <span>Mentorship & Tech Partner</span>
+                <p>Provides institutional support, product testing, laboratory analysis, and business development guidance.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: ABOUT THE COMPANY -->
+    <section id="about">
+        <h2 class="section-title">About the Company</h2>
+        <div class="about-text">
+            <p><strong>Our Mission:</strong> To transform underutilized local agricultural crops like Kamias into high-value, all-natural food products that promote healthy living and sustainable farming.</p>
+            <br>
+            <p>Founded with a passion for sustainable agribusiness, PureStem bridges local agriculture with modern food innovation. By turning raw Kamias harvest into premium fermented vinegar, we create sustainable income for local growers while bringing pure, wholesome condiments to consumers.</p>
+        </div>
+
+        <h3 style="text-align: center; margin-bottom: 2rem;">Leadership Team</h3>
+        <div class="team-grid">
+            <div class="team-card">
+                <h3>Founder & Business Director</h3>
+                <p>Executive Leadership</p>
+                <br>
+                <small>Oversees strategic operations, brand development, and commercial distribution channels.</small>
+            </div>
+            <div class="team-card">
+                <h3>Head of Operations</h3>
+                <p>Production & Sourcing</p>
+                <br>
+                <small>Manages raw material sourcing, fermentation quality standards, and farmer relationships.</small>
+            </div>
+            <div class="team-card">
+                <h3>Marketing Lead</h3>
+                <p>Brand Strategy & Sales</p>
+                <br>
+                <small>Drives customer engagement, product positioning, and retail partner expansion.</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 PureStem Kamias Vinegar. All rights reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT FOR DARK MODE TOGGLE -->
+    <script>
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+
+        const savedTheme = localStorage.getItem('theme');
+
+        if (savedTheme) {
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            updateToggleButton(savedTheme);
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateToggleButton(newTheme);
+        });
+
+        function updateToggleButton(theme) {
+            if (theme === 'dark') {
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light Mode';
+            } else {
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Dark Mode';
+            }
+        }
+    </script>
+</body>
+</html>
